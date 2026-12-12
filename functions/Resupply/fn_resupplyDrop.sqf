@@ -21,7 +21,7 @@ params [
 // Make sure only the pilot spawns the loadout
 if !(local _pilot) exitWith
 {
-	["ReupplyDrop","Pilot is not local",3] call LT_fnc_log;
+	["ReupplyDrop","Pilot is not local",1] call LT_fnc_log;
 };
 if (isNull _pilot) exitWith
 {
