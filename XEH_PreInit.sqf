@@ -67,9 +67,9 @@ _extraBASE=[
 	[
 		"B_Heli_Transport_03_unarmed_F",
 		"B_Heli_Transport_01_F",
-		"B_A_Plane_Transport_01_infantry_tna_F",
-		"Aegis_C_Heli_Transport_02_VIP_F",
-		"O_T_Heli_Transport_04_box_F"
+		"B_T_VTOL_01_infantry_F",
+		"I_Heli_Transport_02_F",
+		"O_Heli_Transport_04_box_F"
 	],
 	[
 		"NAF_Crate_Medium_Expl",
