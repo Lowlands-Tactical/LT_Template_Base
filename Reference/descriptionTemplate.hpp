@@ -14,8 +14,6 @@ onLoadIntroTime=0;
 //Respawn/Revive
 respawn=3;
 respawnDelay=5;
-respawnTemplates[]={"MenuPosition"};
-ModuleRespawnPosition_F=3;
 respawnVehicleDelay=10;
 respawnOnStart=-1;
 
@@ -64,10 +62,6 @@ wreckManagerMode=0;
 aiKills=0;
 briefing=1;
 debriefing=1;
-class DifficultyOverride
-{
-	tacticalPing=0;
-};
 disableChannels[]=
 {
 	2,4,5

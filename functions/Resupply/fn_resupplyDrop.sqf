@@ -21,7 +21,7 @@ params [
 // Make sure only the pilot spawns the loadout
 if !(local _pilot) exitWith
 {
-	["ReupplyDrop","Pilot is not local",3] call LT_fnc_log;
+	["ReupplyDrop","Pilot is not local",1] call LT_fnc_log;
 };
 if (isNull _pilot) exitWith
 {
@@ -45,8 +45,8 @@ _crate = switch (_loadoutType) do
 	case "M2 HMG": {"B_G_HMG_02_high_F"};
 	case "Mk6 Morter": {"B_T_Mortar_01_F"};
 	case "Remote Designator": {"B_W_Static_Designator_01_F"};
-	case "Anti Tank": {"B_A_Static_AT_wdl_F"};
-	case "Artillery": {"RHS_M119_D"};
+	case "Anti Tank": {"B_T_Static_AT_F"};
+	case "Artillery": {"CUP_B_M119_US"};
 	case "King Quad": {"B_Quadbike_01_F"};
 	case "Amarok": {"NAF_Amarok_covered_blk"};
 	case "Amarok Comms": {"NAF_Amarok_comms_blk"};
