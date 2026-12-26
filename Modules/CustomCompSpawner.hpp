@@ -12,13 +12,20 @@ class LT_CustomCompSpawner_Module: Module_F
 	is3DEN = 0;
     class Attributes: AttributesBase
     {
-        class CustomCompSpawner_Side: Default
+        class CustomCompSpawner_Side: Combo
         {
             property = "LT_Module_CustomCompSpawner_Side";
             displayName = "Side";
             tooltip = "Side of the units that will be spawned";
-            control = "LT_drone_side";
+            defaultValue = "'WEST'";
             validate = "STRING";
+            class Values
+            {
+                class LT_DroneSide_0 {name = "BLUEFOR"; value = "WEST"; default = 1;};
+                class LT_DroneSide_1 {name = "OPFOR"; value = "EAST";};
+                class LT_DroneSide_2 {name = "INDEPENDENT"; value = "GUER";};
+                class LT_DroneSide_3 {name = "CIVILIAN"; value = "CIV";};
+            };
         };
         class CustomCompSpawner_InfClasses: Edit
         {

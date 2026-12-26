@@ -19,12 +19,7 @@ if (_activated) then
 {
 	if !(isServer) exitWith {};
 	_position = getPos _logic;
-	_side = switch (_logic getVariable ["Resupply_Side", "WEST"]) do
-	{
-		case "WEST":{west};
-		case "EAST":{east};
-		case "GUER":{resistance};
-	};
+	_side = _logic getVariable ["Resupply_Side", "WEST"];
 	_vehicle = _logic getVariable ["Resupply_Vehicle","C_Plane_Civil_01_F"];
 	_crate = _logic getVariable ["Resupply_Crate", "B_supplyCrate_F"];
 	_load1 = _logic getVariable ["Resupply_Loadout_1", "Empty"];
