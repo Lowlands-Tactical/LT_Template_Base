@@ -94,12 +94,23 @@ class CfgFunctions
 			class initPostVeh {};
 			class log {};
 			class menuInit {};
+			class radioPreset {};
+			class radioSetup {};
 			class safeStartLoop {};
 			class safety {};
+			class setFatigue {};
 			class setFog {};
 			class setTime {};
 			class setWeather {};
 			class teleportGroup {};
+		};
+		class Recover
+		{
+			file="\lt_template_base\functions\Recover";
+			class recoverInit {};
+			class recoverStore {};
+			class recoverBody {};
+			class recoverGive {};
 		};
 		class Resupply
 		{
@@ -158,12 +169,15 @@ class cfgRemoteExec
 		class LT_fnc_afkNotify    		{allowedTargets=0;};
 		class LT_fnc_log 				{allowedTargets=0;};
 		class LT_fnc_safety				{allowedTargets=0;};
+		class LT_fnc_setFatigue			{allowedTargets=0;};
 		class LT_fnc_safeStartLoop		{allowedTargets=0;};
 		class LT_fnc_adminZeusModule	{allowedTargets=2;};
 		class LT_fnc_initConvoy			{allowedTargets=2;};
 		class LT_fnc_ResupplyRequest	{allowedTargets=2;};
 		class LT_fnc_deleteUnits		{allowedTargets=2;};
         class LT_fnc_InitPostVeh		{allowedTargets=2;};
+		class LT_fnc_recoverBody		{allowedTargets=2;};
+		class LT_fnc_recoverGive		{allowedTargets=0;};
 		class LT_fnc_respawnGroupRequest{allowedTargets=2;};
 		class LT_fnc_respawnGroupMove   {allowedTargets=1;};
 		class FRED_fnc_vehicleRespawn	{allowedTargets=2;};

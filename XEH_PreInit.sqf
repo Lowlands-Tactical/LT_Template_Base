@@ -8,6 +8,8 @@ Defines global variables and hashmaps used in the template.
 
 */
 
+_timeStart = diag_tickTime;
+
 //Missions global variables
 lt_group_teleport = 0;
 lt_resupply = 0;
@@ -27,7 +29,6 @@ AdminCrew = createHashMapFromArray [
 		//"76561198047491445"		// Pek
 	]]
 ];
-publicVariable "AdminCrew";
 
 //TabletSettings
 _tabletList=[
@@ -60,7 +61,8 @@ _tabletList=[
 		"Crate Air",
 		"Crate Comms",
 		"Crate NVG",
-		"Crate UAV"
+		"Crate UAV",
+		"Crate Mortar"
 	]
 ];
 _extraBASE=[
@@ -146,30 +148,22 @@ _extraVN=[
 		"Gun Boat"
 	]
 ];
-_extra40K=[
-	[],
-	[],
-	[]
-];
 
 TabletSettings = createHashMapFromArray [
 	["VEH", createHashMapFromArray[
 		["BASE", (_tabletList #0) + (_extraBASE #0)],
 		["GM", (_tabletList #0) + (_extraGM #0)],
-		["VN", (_tabletList #0) + (_extraVN #0)],
-		["40K", (_tabletList #0) + (_extra40K #0)]
+		["VN", (_tabletList #0) + (_extraVN #0)]
 	]],
 	["CRATE", createHashMapFromArray[
 		["BASE", (_tabletList #1) + (_extraBASE #1)],
 		["GM", (_tabletList #1) + (_extraGM #1)],
-		["VN", (_tabletList #1) + (_extraVN #1)],
-		["40K", (_tabletList #1) + (_extra40K #1)]
+		["VN", (_tabletList #1) + (_extraVN #1)]
 	]],
 	["LOADT", createHashMapFromArray[
 		["BASE", (_tabletList #2) + (_extraBASE #2)],
 		["GM", (_tabletList #2) + (_extraGM #2)],
-		["VN", (_tabletList #2) + (_extraVN #2)],
-		["40K", (_tabletList #2) + (_extra40K #2)]
+		["VN", (_tabletList #2) + (_extraVN #2)]
 	]],
 	["LOAD", _tabletList #2],
 	["SIDES",	["WEST","EAST","GUER"]],
@@ -177,9 +171,22 @@ TabletSettings = createHashMapFromArray [
 	["ITEM",	["No Items","Yes Items"]],
 	["WEAPON",	["No Weapon","Yes Weapon"]],
 	["GEAR",	["No Role","Yes Role"]],
-	["ROLES",	["com","sql","jtac","ftl","gren","comms","rifl","riflat","riflaa","dmr","ar","aar","medic","eng","mmg","mat","vhco","vhgu","vhdr","pilot","crew","jet","lvdw"]]
-//		 		[ 00  , 01  , 02   , 03  , 04   , 05    , 06   , 07     , 08     , 09  , 10 , 11  , 12    , 13  , 14  , 15  , 16   , 17   , 18   , 19    , 20   , 21  , 22   ];
+	["ROLES",	["com","sql","jtac","ftl","gren","comms","rifl","riflat","riflaa","dmr","ar","aar","medic","eng","mmg","mat","vhco","vhgu","vhdr","pilot","crew","jet","lvdw","snp","spt","mtrgnr","mtrass"]],
+	//			[ 00  , 01  , 02   , 03  , 04   , 05    , 06   , 07     , 08     , 09  , 10 , 11  , 12    , 13  , 14  , 15  , 16   , 17   , 18   , 19    , 20   , 21  , 22   , 23  , 24  , 25     , 26     ];
+	// Order of the roles in the tablet, this list can be moved around freely. The ROLES list above has to keep its order, the numbers are used in the scripts
+	["ROLES_TABLET",	["com","sql","jtac","ftl","gren","comms","rifl","riflat","riflaa","dmr","ar","aar","medic","eng","snp","spt","mmg","mat","mtrgnr","mtrass","vhco","vhgu","vhdr","pilot","crew","jet","lvdw"]]
 ];
-publicVariable "TabletSettings";
+
+// A typo or a missing role in ROLES_TABLET is reported. The wrong name is left out and the missing role is added at the end
+_roles = TabletSettings get "ROLES";
+_rolesTablet = TabletSettings get "ROLES_TABLET";
+_rolesWrong = _rolesTablet - _roles;
+_rolesMissing = _roles - _rolesTablet;
+if ((_rolesWrong isNotEqualTo []) || (_rolesMissing isNotEqualTo [])) then
+{
+	["XEH_Base",format ["ROLES_TABLET, unknown roles: %1, missing roles: %2",_rolesWrong,_rolesMissing],3] call LT_fnc_log;
+	TabletSettings set ["ROLES_TABLET", (_rolesTablet - _rolesWrong) + _rolesMissing];
+};
 
 ["XEH_Base","Template Base PreInit finished",2] call LT_fnc_log;
+["Timing",["Base PreInit: %1 ms",round ((diag_tickTime - _timeStart) * 1000)],2] call LT_fnc_log;

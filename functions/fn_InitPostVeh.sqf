@@ -29,7 +29,7 @@ if (lt_vehicleGearIsSet == 1) then
 		if (_x isKindOf "ReammoBox_F" OR _x isKindOf "LandVehicle" OR _x isKindOf "Air" OR _x isKindOf "Ship") then 
 		{
 			_vehLoadout = _x getVariable ["LT_veh_role", "Custom"];
-			_vehside = _x getVariable ["LT_veh_side", "CIV"];
+			_vehside = _x getVariable ["LT_veh_side", "WEST"];
 			["initPostVeh",format ["Vehicle: %1 has Loadout: %2", _x, _vehLoadout],2] call LT_fnc_log;
 			if (_vehLoadout != "Custom") then 
 			{
@@ -40,7 +40,7 @@ if (lt_vehicleGearIsSet == 1) then
 					waitUntil {sleep 0.2; ((missionNamespace getVariable ["LT_gear_ready", false]) || (diag_tickTime > _until))};
 					if (missionNamespace getVariable ["LT_gear_ready", false]) then
 					{
-						[_vehicle, _vehside, _vehLoadout] remoteExec ["LT_fnc_VehicleLoadout"];
+						[_vehicle, _vehside, _vehLoadout] call LT_fnc_vehicleLoadout;
 					}else
 					{
 						["initPostVeh", format ["gear tables not ready, no loadout for %1", name _vehicle], 3] call LT_fnc_log;

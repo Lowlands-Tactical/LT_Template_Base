@@ -34,6 +34,7 @@ Werkt samen met **[LT_Template_Gear](https://github.com/Lowlands-Tactical/LT_Tem
 | `functions/Afk/` | AFK-systeem (`afkInit`, `afkRequest`, `afkStart`, `afkMonitor`, e.d.) |
 | `functions/RespawnGroup/` | "Deploy to group" na een respawn; het dialoog staat in `RespawnGroup/LT_RespawnGroup.hpp` |
 | `functions/Resupply/` | Supply drop (aanvraag en uitvoering) |
+| `functions/Recover/` | Recover action on bodies (`recoverInit`, `recoverStore`, `recoverBody`, `recoverGive`) |
 | `functions/MapIntel/` | Groepsmarkers op de kaart voor spelers (gestart vanuit `MissionInit.sqf`, niet via `postInit`) |
 | `functions/VehicleRespawn/` | Voertuig-respawn (gebaseerd op het script van Fredrik Eriksson) |
 | `Modules/` | Eden-modules: UnitSpawner, CustomCompSpawner, Defense, Intel, Resupply, Convoy (convoy-scripts oorspronkelijk van negas, `.fsm` bestanden in `Modules/functions/Convoy/`) |
@@ -55,7 +56,7 @@ In `Reference/` staan twee bestanden om in de `description.ext` van een missie o
 
 | Parameter | Betekenis |
 | --- | --- |
-| `lt_fatigue_onoff` | Vermoeidheid aan/uit |
+| `lt_fatigue_onoff` | Vermoeidheid aan/uit (standaard aan) |
 | `lt_markers` | Groepsmarkers (MapIntel) aan/uit |
 | `lt_debug` | Alle logberichten in de chat en RPT (waarschuwingen en fouten staan altijd in de chat) |
 | `lt_param_timeOfDay` | Tijdstip (24 = missie-instelling) |
@@ -116,6 +117,18 @@ Parameter `lt_afk`. Wie AFK gaat is verborgen, onkwetsbaar, kan niet schieten of
 
 ### Deploy to group
 Parameters `lt_respawngroup`, `lt_respawngroup_mode` en `lt_respawngroup_time`. Na een respawn (niet bij PermaDeath) is er een venster waarin je naast je team of met een parachute (100 m) naar je groep kunt. Het venster sluit na de ingestelde tijd of na één keer deployen. `LT_fnc_respawnGroupInit` heeft de modes `register`, `usable` en `unit`.
+
+### Recover ammo
+A player can search a dead body once with *Recover ammo* in the ACE interaction menu. It takes 5 seconds.
+
+- Every magazine on the body has its own chance to be found. Ammo for the primary weapon: 40% on a friendly body, 5% on an enemy body. Handgun magazines, rockets and grenades: half of that. The chances are at the top of `fn_recoverBody.sqf`.
+- A friendly body always gives at least one magazine for the primary weapon, when there is one on it.
+- What is found goes to the inventory, what does not fit is placed on the ground.
+- The body of a player can be searched after that player has respawned. ACE gives him his gear back, so `Respawn.sqf` empties the old body and only the Recover action can still get magazines from it.
+- AI bodies keep the magazines that were not found, they can still be looted by hand.
+
+### Fatigue
+The mission parameter `lt_fatigue_onoff` sets the start value, the tablet can change it for everybody during the mission (also after a respawn and for players that join later). Everything goes through `LT_fnc_setFatigue`.
 
 ### Tablet
 Het tablet bevat onder meer safe start aan/uit, vermoeidheid, verbergen, groepsteleport, Zeus openen, ACE-arsenal, genezen, supply drops, voertuig- en cratelading en het beëindigen van de missie met een einde naar keuze.
