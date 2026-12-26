@@ -40,18 +40,18 @@ switch (_code) do
     };
     case "FatigueOff": 
     {
-        lt_fatigue_onoff = 1;
+        lt_fatigue_onoff = 0;
         publicVariable "lt_fatigue_onoff";
-        {_x enableFatigue false}forEach allPlayers;
+        [0] remoteExec ["LT_fnc_setFatigue",allPlayers];
         ctrlShow [512, false];
         ctrlShow [513, true];
         hintsilent "Fatigue is Off";
     };
     case "FatigueOn": 
     {
-        lt_fatigue_onoff = 0;
+        lt_fatigue_onoff = 1;
         publicVariable "lt_fatigue_onoff";
-        {_x enableFatigue true}forEach allPlayers;
+        [1] remoteExec ["LT_fnc_setFatigue",allPlayers];
         ctrlShow [512, true];
         ctrlShow [513, false];
         hintSilent "Fatigue is On";
@@ -112,8 +112,8 @@ switch (_code) do
     {
         _index = lbCurSel 550;
         _unit = playerArr select _index; //playerArr is de array defined in openTablet.sqf
-        [_unit] call ace_medical_treatment_fnc_fullHealLocal;
-        [_unit, false] call ace_medical_status_fnc_setUnconsciousState;
+        // The heal has to run on the machine of the patient, this ACE event sends it there. It also wakes the patient up
+        ["ace_medical_treatment_fullHealLocal", [_unit], _unit] call CBA_fnc_targetEvent;
         ["Tablet",format ["%1 Healed %2", name player, name _unit],2] call LT_fnc_log;
     };
     case "TPtoMe": 
@@ -435,8 +435,8 @@ switch (_code) do
     {
         _index = lbCurSel 750;
         _unit = playerCrewArr select _index; //playerCrewArr is de array defined in openTabletCrew.sqf
-        [_unit] call ace_medical_treatment_fnc_fullHealLocal;
-        [_unit, false] call ace_medical_status_fnc_setUnconsciousState;
+        // The heal has to run on the machine of the patient, this ACE event sends it there. It also wakes the patient up
+        ["ace_medical_treatment_fullHealLocal", [_unit], _unit] call CBA_fnc_targetEvent;
 
         ["Tablet Crew",format ["%1 Healed %2", name player, name _unit],2] call LT_fnc_log;
     };

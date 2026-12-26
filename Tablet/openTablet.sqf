@@ -17,12 +17,12 @@ createDialog "BB_LT_Tablet";
 
 // Checks which button to show for the on/off state
 lt_param_timer = missionNameSpace getVariable ["lt_param_timer", 10];
-lt_fatigue_onoff = missionNameSpace getVariable ["lt_fatigue_onoff", 0];
+lt_fatigue_onoff = missionNameSpace getVariable ["lt_fatigue_onoff", ["lt_fatigue_onoff", 0] call bis_fnc_getParamValue]; // 0 = off, 1 = on
 lt_group_teleport = missionNameSpace getVariable ["lt_group_teleport", 0];
 lt_resupply = missionNameSpace getVariable ["lt_resupply", 0];
 
 if (lt_param_timer > 1) then {ctrlShow [511,false]} else {ctrlShow [510,false]};
-if (lt_fatigue_onoff == 1) then {ctrlShow [512,false]} else {ctrlShow [513,false]};
+if (lt_fatigue_onoff == 1) then {ctrlShow [513,false]} else {ctrlShow [512,false]};
 if (isObjectHidden player) then {ctrlShow [514,false]} else {ctrlShow [515,false]};
 if (lt_group_teleport == 1) then {ctrlShow [516,false]} else {ctrlShow [517,false]};
 if (lt_resupply == 1) then {ctrlShow [538,false]} else {ctrlShow [539,false]};

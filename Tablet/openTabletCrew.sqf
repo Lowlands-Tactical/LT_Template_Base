@@ -25,7 +25,7 @@ if (lt_group_teleport == 1) then {ctrlShow [712,false]} else {ctrlShow [713,fals
 
 _sideArr = TabletSettings get "SIDES";
 _loadArr = TabletSettings get "LOAD";
-_roleArr = TabletSettings get "ROLES";
+_roleArr = TabletSettings get "ROLES_TABLET";
 _linkArr = TabletSettings get "LINK";
 _itemArr = TabletSettings get "ITEM";
 _weaponArr = TabletSettings get "WEAPON";
