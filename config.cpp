@@ -118,6 +118,24 @@ class CfgFunctions
 			class resupplyRequest {};
 			class resupplyDrop {};
 		};
+		class Tablet
+		{
+			file="\lt_template_base\Tablet\functions";
+			class tabletDrop {};
+			class tabletEnd {};
+			class tabletLoad {};
+			class tabletLoadObject {};
+			class tabletMoveUnit {};
+			class tabletOpen {};
+			class tabletPlayer {};
+			class tabletPlayerList {};
+			class tabletSelected {};
+			class tabletServer {};
+			class tabletSpawn {};
+			class tabletToggle {};
+			class tabletTool {};
+			class tabletUpdate {};
+		};
 		class RespawnGroup
 		{
 			file="\lt_template_base\functions\RespawnGroup";
@@ -180,6 +198,8 @@ class cfgRemoteExec
 		class LT_fnc_recoverGive		{allowedTargets=0;};
 		class LT_fnc_respawnGroupRequest{allowedTargets=2;};
 		class LT_fnc_respawnGroupMove   {allowedTargets=1;};
+		class LT_fnc_tabletMoveUnit		{allowedTargets=0;};
+		class LT_fnc_tabletServer		{allowedTargets=2;};
 		class FRED_fnc_vehicleRespawn	{allowedTargets=2;};
     };
 };

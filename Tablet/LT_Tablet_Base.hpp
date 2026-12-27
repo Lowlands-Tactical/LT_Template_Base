@@ -1,28 +1,3 @@
-/*#include "\lt_template_base\script_mod.hpp"
-
-class cfgPatches
-{
-	class lt_template_base_tablet
-	{
-		name="Lowtac - Tablet";
-		author=LT_AUTHOR;
-		authors[]={LT_AUTHORS};
-		url="http://lowtac.nl/";
-		requiredVersion=LT_REQVR;
-		requiredAddons[]=
-		{
-			"lt_template_base"
-		};
-		units[]={};
-		weapons[]={};
-
-		//CBA versioning
-		version = VERSION;
-		versionStr = QUOTE(VERSION_STR);
-		versionAR[] = {VERSION_AR};
-	};
-};*/
-
 // Defines all the base styles of the dialog
 class BB_tablet
 {
@@ -120,7 +95,6 @@ class BB_ButtonBase1
 	soundEnter[] = {"\A3\ui_f\data\sound\RscButton\soundEnter",0.09,1.0};
 	soundEscape[] = {"\A3\ui_f\data\sound\RscButton\soundEscape",0.09,1.0};
 	soundPush[] = {"\A3\ui_f\data\sound\RscButton\soundPush",0.09,1.0};
-	
 };
 class BB_ListBase
 {
@@ -500,6 +474,46 @@ class BB_TabList : BB_ListBase
 	sizeEx = 0.03453;
 };
 
+// Row with an icon, a name and an on/off button. LT_fnc_tabletToggle knows the setting by the idc of the button
+#define LT_TABLET_TOGGLE(NAME,LABEL,ICON,IDCON,IDCOFF,PX,PY,PW) \
+class BB_Text##NAME : BB_TabRowLabel \
+{ \
+	x = LT_TX(PX); \
+	y = LT_TY(PY); \
+	w = LT_TW(PW); \
+}; \
+class BB_Icon##NAME : BB_TabIcon \
+{ \
+	x = LT_TX(PX + 3); \
+	y = LT_TY(PY + 3); \
+	text = ICON; \
+}; \
+class BB_Name##NAME : BB_TabRowLabel \
+{ \
+	x = LT_TX(PX + 49); \
+	y = LT_TY(PY); \
+	w = LT_TW(PW - 153); \
+	text = LABEL; \
+}; \
+class BB_Button##NAME##IsOn : BB_TabStateOn \
+{ \
+	idc = IDCON; \
+	x = LT_TX(PX + PW - 96); \
+	y = LT_TY(PY + 8); \
+	tooltip = "Click to turn off"; \
+	onButtonClick = "_this call LT_fnc_tabletToggle"; \
+}; \
+class BB_Button##NAME##IsOff : BB_TabState \
+{ \
+	idc = IDCOFF; \
+	x = LT_TX(PX + PW - 96); \
+	y = LT_TY(PY + 8); \
+	text = "Off"; \
+	tooltip = "Click to turn on"; \
+	onButtonClick = "_this call LT_fnc_tabletToggle"; \
+};
+
+// Tablets. The same control has the same idc in every tablet
 #include "LT_Tablet.hpp"
 #include "LT_Tablet_Advanced.hpp"
 #include "LT_Tablet_Crew.hpp"
