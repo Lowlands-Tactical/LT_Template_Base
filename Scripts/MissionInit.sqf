@@ -167,40 +167,42 @@ if (hasinterface) then
                         _ammo = [((_weapon get "AIR") get "Ammo")#0,((_weapon get "HG") get "Ammo")#0];
                         _ammoAmt = [10,5];
 
-                        // The backpack goes on the back. On a slow server the parachute can still be in the slot, so wait until it is empty
+                        // On the ground the parachute backpack (or the ACE reserve parachute) is removed and he gets a normal backpack on his back.
+                        // A backpack that is not a parachute stays, it holds his own items
                         [_unit, _backpack, _items + _ammo, _itemsAmt + _ammoAmt] spawn
                         {
-                            private ["_until", "_packOnBack", "_pack"];
+                            private ["_until", "_oldPack", "_isChute", "_pack"];
                             params ["_unit", "_backpack", "_content", "_contentAmt"];
-                            sleep 1;
-                            _until = diag_tickTime + 15;
                             waitUntil
                             {
-                                sleep 0.25;
-                                ((((backpack _unit) == "") && (isNull (objectParent _unit))) || !(alive _unit) || (diag_tickTime > _until))
+                                sleep 0.5;
+                                (!(alive _unit) || ((isNull (objectParent _unit)) && ((isTouchingGround _unit) || ((surfaceIsWater (getPosASL _unit)) && (((getPosASL _unit) #2) < 1)))))
                             };
-                            _packOnBack = ((alive _unit) && ((backpack _unit) == ""));
-                            _pack = objNull;
-                            if (_packOnBack) then
+                            if !(alive _unit) exitWith {};
+
+                            _oldPack = backpack _unit;
+                            _isChute = (((toLower (getText (configFile >> "CfgVehicles" >> _oldPack >> "backpackSimulation"))) find "parachute") == 0);
+                            if ((_oldPack != "") && !(_isChute)) exitWith
                             {
-                                _unit addBackpackGlobal _backpack;
-                                _until = diag_tickTime + 5;
-                                waitUntil {sleep 0.1; (!(isNull (backpackContainer _unit)) || (diag_tickTime > _until))};
-                                _pack = backpackContainer _unit;
-                                // A new backpack can hold items of its own
-                                clearAllItemsFromBackpack _unit;
-                            }else
-                            {
-                                // Something else is still in the slot, or he did not survive the landing
-                                _pack = _backpack createVehicle (position _unit);
+                                ["Parachute",["%1 landed and keeps his own backpack %2", name _unit, _oldPack],2] call LT_fnc_log;
                             };
+
+                            removeBackpackGlobal _unit;
+                            _until = diag_tickTime + 5;
+                            waitUntil {sleep 0.1; (((backpack _unit) == "") || (diag_tickTime > _until))};
+                            _unit addBackpackGlobal _backpack;
+                            _until = diag_tickTime + 5;
+                            waitUntil {sleep 0.1; (!(isNull (backpackContainer _unit)) || (diag_tickTime > _until))};
+                            _pack = backpackContainer _unit;
+                            // A new backpack can hold items of its own
+                            clearAllItemsFromBackpack _unit;
                             {
                                 _pack addItemCargoGlobal [_x, _contentAmt select _forEachIndex];
                             }forEach _content;
                             // Extra space, the same as in LT_fnc_unitLoadout
-                            if (_packOnBack) then {[_pack, (ceil(loadAbs _pack)) +((LT_items get "extraLoad") #2)] remoteExec ["LT_fnc_resetMaxLoad", 2];};
+                            [_pack, (ceil(loadAbs _pack)) +((LT_items get "extraLoad") #2)] remoteExec ["LT_fnc_resetMaxLoad", 2];
 
-                            ["Parachute",["%1 landed, backpack %2 on his back: %3", name _unit, _backpack, _packOnBack],2] call LT_fnc_log;
+                            ["Parachute",["%1 landed, '%2' is replaced by backpack %3", name _unit, _oldPack, _backpack],2] call LT_fnc_log;
                         };
                     }else
                     {
