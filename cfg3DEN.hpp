@@ -19,11 +19,42 @@ class Cfg3DEN
 						displayName = "Select role";
 						tooltip = "Configure the role of this unit";
 						property = "LT_unit_role_ID";
-						control = "LT_unit_role";
+						control = "Combo";
 						expression = "_this setVariable ['LT_unit_role',_value,true];";
-						defaultValue = "custom";
+						defaultValue = "'custom'";
 						condition = "objectBrain + objectControllable"; 
 						typeName = "STRING"; 
+						class Values
+						{
+							class LT_Role_CUSTOM	{name = "Custom (via Arsenal)";			value = "custom"; default = 1;};
+							class LT_Role_COM		{name = "Commander";					value = "com";};
+							class LT_Role_SQL		{name = "Squad leader";					value = "sql";};
+							class LT_Role_JTAC		{name = "JTAC operator";				value = "jtac";};
+							class LT_Role_FTL		{name = "Fire team leader";				value = "ftl";};
+							class LT_Role_GREN		{name = "Grenadier";					value = "gren";};
+							class LT_Role_COMMS		{name = "Radioman (GM & VN)";			value = "comms";};
+							class LT_Role_RIFL		{name = "Rifleman";						value = "rifl";};
+							class LT_Role_RIFLAT	{name = "Rifleman (AT)";				value = "riflat";};
+							class LT_Role_RIFLAA	{name = "Rifleman (AA)";				value = "riflaa";};
+							class LT_Role_DMR		{name = "Marksman (DMR)";				value = "dmr";};
+							class LT_Role_AR		{name = "Automatic rifleman";			value = "ar";};
+							class LT_Role_AAR		{name = "Assistant automatic rifleman"; value = "aar";};
+							class LT_Role_MEDIC		{name = "Medic";						value = "medic";};
+							class LT_Role_ENG		{name = "Engineer";						value = "eng";};
+							class LT_Role_SNP		{name = "Sniper";						value = "snp";};
+							class LT_Role_SPT		{name = "Spotter (DMR)";				value = "spt";};
+							class LT_Role_HMG		{name = "Medium Machine Gunner";		value = "mmg";};
+							class LT_Role_HAT		{name = "Medium Anti Tank";				value = "mat";};
+							class LT_Role_MTRGNR	{name = "Mortar gunner";				value = "mtrgnr";};
+							class LT_Role_MTRASS	{name = "Mortar assistant";				value = "mtrass";};
+							class LT_Role_VHCO		{name = "Vehicle commander (repair)";	value = "vhco";};
+							class LT_Role_VHGU		{name = "Vehicle gunner (repair)";		value = "vhgu";};
+							class LT_Role_VHDR		{name = "Vehicle driver (medic)";		value = "vhdr";};
+							class LT_Role_PILOT		{name = "Air vehicle pilot (repair)";	value = "pilot";};
+							class LT_Role_CREW		{name = "Air vehicle crew (medic)";		value = "crew";};
+							class LT_Role_JET		{name = "Air vehicle jet (medic)";		value = "jet";};
+							class LT_Role_LVDW		{name = "Lul van de week";				value = "lvdw";};
+						};
 					};
 					class LT_unit_link
 					{
@@ -47,8 +78,8 @@ class Cfg3DEN
 					};
 					class LT_unit_weapon
 					{
-						displayName = "Has role items";
-						tooltip = "Gets default weapon/ammo";
+						displayName = "Has weapon and ammo";
+						tooltip = "Gets default weapon and ammo for the role";
 						property = "LT_unit_weapon_ID";
 						control = "Checkbox";
 						expression = "_this setVariable ['LT_unit_weapon',_value,true];";
@@ -57,7 +88,7 @@ class Cfg3DEN
 					};
 					class LT_unit_gear
 					{
-						displayName = "Has consumables";
+						displayName = "Has role gear";
 						tooltip = "Gets role specific gear (medic/eod/at/mmg)";
 						property = "LT_unit_gear_ID";
 						control = "Checkbox";
@@ -78,22 +109,47 @@ class Cfg3DEN
 						displayName = "Select vehicle side";
 						tooltip = "Configure the side of vehicle";
 						property = "LT_veh_side_ID";
-						control = "LT_veh_side";
+						control = "Combo";
 						expression = "_this setVariable ['LT_veh_side',_value,true];";
-						defaultValue = "Custom";
+						defaultValue = "'WEST'";
 						condition = "objectVehicle + objectHasInventoryCargo";
 						typeName = "STRING";
+						class Values
+						{
+							class LT_Side_0 {name = "BLUEFOR"; value = "WEST"; default = 1;};
+							class LT_Side_1 {name = "OPFOR"; value = "EAST";};
+							class LT_Side_2 {name = "INDEPENDENT"; value = "GUER";};
+						};
 					};
 					class LT_veh_role
 					{
 						displayName = "Select cargo type";
 						tooltip = "Configure the type of cargo loaded";
 						property = "LT_veh_role_ID";
-						control = "LT_veh_role";
+						control = "Combo";
 						expression = "_this setVariable ['LT_veh_role',_value,true];";
-						defaultValue = "Custom";
+						defaultValue = "'Custom'";
 						condition = "objectVehicle + objectHasInventoryCargo";
 						typeName = "STRING";
+						class Values
+						{
+							class LT_Cargo_0 {name = "Custom (via arsenal)"; value = "Custom"; default = 1;};
+							class LT_Cargo_1 {name = "Empty"; value = "Empty";};
+							class LT_Cargo_2 {name = "Squad Ammocrate"; value = "Crate Squad";};
+							class LT_Cargo_3 {name = "Peleton Ammocrate"; value = "Crate Peleton";};
+							class LT_Cargo_4 {name = "Small Ammocrate"; value = "Crate Small";};
+							class LT_Cargo_5 {name = "Medium Ammocrate"; value = "Crate Medium";};
+							class LT_Cargo_6 {name = "Large Ammocrate"; value = "Crate Large";};
+							class LT_Cargo_7 {name = "Explosives Crate"; value = "Crate Explosives";};
+							class LT_Cargo_8 {name = "Mine Crate"; value = "Crate Mines";};
+							class LT_Cargo_9 {name = "Medical Crate"; value = "Crate Medical";};
+							class LT_Cargo_10 {name = "Weapons Crate"; value = "Crate Weapons";};
+							class LT_Cargo_11 {name = "NVG Crate"; value = "Crate NVG";};
+							class LT_Cargo_12 {name = "Communication Crate"; value = "Crate Comms";};
+							class LT_Cargo_13 {name = "Aircrew Ammocrate"; value = "Crate Air";};
+							class LT_Cargo_14 {name = "UAV Crate"; value = "Crate UAV";};
+							class LT_Cargo_15 {name = "Mortar Crate"; value = "Crate Mortar";};
+						};
 					};
 					class LT_veh_respawn
 					{
@@ -147,11 +203,18 @@ class Cfg3DEN
 						displayName = "Select drone side";
 						tooltip = "Configure the side of drone and AI (ONLY for drones/wil override default side)";
 						property = "LT_drone_side_ID";
-						control = "LT_drone_side";
+						control = "Combo";
 						expression = "_this setVariable ['LT_drone_side',_value,true];";
-						defaultValue = "Custom";
+						defaultValue = "'WEST'";
 						condition = "objectVehicle + objectHasInventoryCargo";
 						typeName = "STRING";
+						class Values
+						{
+							class LT_DroneSide_0 {name = "BLUEFOR"; value = "WEST"; default = 1;};
+							class LT_DroneSide_1 {name = "OPFOR"; value = "EAST";};
+							class LT_DroneSide_2 {name = "INDEPENDENT"; value = "GUER";};
+							class LT_DroneSide_3 {name = "CIVILIAN"; value = "CIV";};
+						};
 					};
 				};
 			};
@@ -180,176 +243,6 @@ class Cfg3DEN
 							defaultValue = "0";
 							typeName = "NUMBER";
 						};
-					};
-				};
-			};
-		};
-	};
-	class Attributes 
-	{
-		class Default;
-		class Title: Default
-		{
-			class Controls
-			{
-				class Title;
-			};
-		};
-		class LT_unit_role: Title
-		{
-			attributeLoad = "_ctrl = _this controlsGroupCtrl 100;_attCtrl = getText( _config >> 'control' );_staticItemsCfg = configFile >> 'Cfg3DEN' >> 'Attributes' >> _attCtrl >> 'Controls' >> 'Value' >> 'items';_fnc_setValues = {private [ '_index' ];params[ '_path', [ '_apply', true ] ];{_cfg = _x; if ( _apply ) then {	_index = _ctrl lbAdd getText( _cfg >> 'text' ); _ctrl lbSetData [ _index, getText( _cfg >> 'data' ) ];} else {_index = _foreachindex;}; if ( !( _value isEqualType '' ) ) then {if ( _index isEqualTo _value ) then {_ctrl lbSetCurSel _index;} ;} else {if ( _value == getText( _cfg >> 'data' ) ) then {_ctrl lbSetCurSel _index;};}; } forEach configProperties [_path,'isclass _x'];}; if ( isClass _staticItemsCfg ) then {[ _staticItemsCfg, false ] call _fnc_setValues;};";
-			attributeSave =	"_ctrl = _this controlsGroupCtrl 100;_ctrl lbData lbCurSel _ctrl;";
-			class Controls: Controls
-			{
-				class Title: Title{}; 
-				class Value: ctrlCombo
-				{
-					idc = 100;
-					x = ATTRIBUTE_TITLE_W * GRID_W;
-					w = ATTRIBUTE_CONTENT_W * GRID_W;
-					h = SIZE_M * GRID_H;
-
-					class Items
-					{
-						class LT_Role_CUSTOM 	{data = "custom";	text = "Custom (via Arsenal)"; default = 1;};
-						class LT_Role_COM 		{data = "com";		text = "Commander";};
-						class LT_Role_SQL 		{data = "sql";		text = "Squad leader";};
-						class LT_Role_JTAC 		{data = "jtac";		text = "JTAC operator";};
-						class LT_Role_FTL 		{data = "ftl";		text = "Fire team leader";};
-						class LT_Role_GREN 		{data = "gren";		text = "Grenadier";};
-						class LT_Role_COMMS		{data = "comms";	text = "Radioman (GM & VN)";};
-						class LT_Role_RIFL 		{data = "rifl";		text = "Rifleman";};
-						class LT_Role_RIFLAT 	{data = "riflat";	text = "Rifleman (AT)";};
-						class LT_Role_RIFLAA	{data = "riflaa";	text = "Rifleman (AA)";};
-						class LT_Role_DMR		{data = "dmr";		text = "Marksman (DMR)";};
-						class LT_Role_AR 		{data = "ar";		text = "Automatic rifleman";};
-						class LT_Role_AAR 		{data = "aar";		text = "Assistant automatic rifleman";};
-						class LT_Role_MEDIC 	{data = "medic";	text = "Medic";};
-						class LT_Role_ENG 		{data = "eng";		text = "Engineer";};
-						class LT_Role_HMG		{data = "mmg";		text = "Medium Machine Gunner";};
-						class LT_Role_HAT		{data = "mat";		text = "Medium Anti Tank";};
-						class LT_Role_VHCO 		{data = "vhco";		text = "Vehicle commander (repair)";};
-						class LT_Role_VHGU 		{data = "vhgu";		text = "Vehicle gunner (repair)";};
-						class LT_Role_VHDR 		{data = "vhdr";		text = "Vehicle driver (medic)";};
-						class LT_Role_PILOT 	{data = "pilot";	text = "Air vehicle pilot (repair)";};
-						class LT_Role_CREW 		{data = "crew";		text = "Air vehicle crew (medic)";};
-						class LT_Role_JET 		{data = "jet";		text = "Air vehicle jet (medic)";};
-						class LT_Role_LVDW 		{data = "lvdw";		text = "Lul van de week";};
-					};
-				};
-			};
-		};
-		class LT_drone_side: Title
-		{
-			attributeLoad = "_ctrl = _this controlsGroupCtrl 100;_attCtrl = getText( _config >> 'control' );_staticItemsCfg = configFile >> 'Cfg3DEN' >> 'Attributes' >> _attCtrl >> 'Controls' >> 'Value' >> 'items';_fnc_setValues = {private [ '_index' ];params[ '_path', [ '_apply', true ] ];{_cfg = _x; if ( _apply ) then {	_index = _ctrl lbAdd getText( _cfg >> 'text' ); _ctrl lbSetData [ _index, getText( _cfg >> 'data' ) ];} else {_index = _foreachindex;}; if ( !( _value isEqualType '' ) ) then {if ( _index isEqualTo _value ) then {_ctrl lbSetCurSel _index;} ;} else {if ( _value == getText( _cfg >> 'data' ) ) then {_ctrl lbSetCurSel _index;};}; } forEach configProperties [_path,'isclass _x'];}; if ( isClass _staticItemsCfg ) then {[ _staticItemsCfg, false ] call _fnc_setValues;};";
-			attributeSave =	"_ctrl = _this controlsGroupCtrl 100;_ctrl lbData lbCurSel _ctrl;";
-			class Controls: Controls
-			{
-				class Title: Title{};
-				class Value: ctrlCombo
-				{
-					idc = 100;
-					x = ATTRIBUTE_TITLE_W * GRID_W;
-					w = ATTRIBUTE_CONTENT_W * GRID_W;
-					h = SIZE_M * GRID_H;
-
-					class Items
-					{
-						class LT_Drone_Side_Blue 	{data = "WEST";	text = "BLUEFOR"; default = 1;};
-						class LT_Drone_Side_Red 	{data = "EAST";	text = "OPFOR";};
-						class LT_Drone_Side_Green	{data = "GUER";	text = "INDEPENDENT";};
-						class LT_Drone_Side_Purple  {data = "CIV";	text = "CIVILIAN";};
-					};
-				};
-			};
-		};
-		class LT_veh_side: Title
-		{
-			attributeLoad = "_ctrl = _this controlsGroupCtrl 100;_attCtrl = getText( _config >> 'control' );_staticItemsCfg = configFile >> 'Cfg3DEN' >> 'Attributes' >> _attCtrl >> 'Controls' >> 'Value' >> 'items';_fnc_setValues = {private [ '_index' ];params[ '_path', [ '_apply', true ] ];{_cfg = _x; if ( _apply ) then {	_index = _ctrl lbAdd getText( _cfg >> 'text' ); _ctrl lbSetData [ _index, getText( _cfg >> 'data' ) ];} else {_index = _foreachindex;}; if ( !( _value isEqualType '' ) ) then {if ( _index isEqualTo _value ) then {_ctrl lbSetCurSel _index;} ;} else {if ( _value == getText( _cfg >> 'data' ) ) then {_ctrl lbSetCurSel _index;};}; } forEach configProperties [_path,'isclass _x'];}; if ( isClass _staticItemsCfg ) then {[ _staticItemsCfg, false ] call _fnc_setValues;};";
-			attributeSave =	"_ctrl = _this controlsGroupCtrl 100;_ctrl lbData lbCurSel _ctrl;";
-			class Controls: Controls
-			{
-				class Title: Title{};
-				class Value: ctrlCombo
-				{
-					idc = 100;
-					x = ATTRIBUTE_TITLE_W * GRID_W;
-					w = ATTRIBUTE_CONTENT_W * GRID_W;
-					h = SIZE_M * GRID_H;
-
-					class Items
-					{
-						class LT_Side_Blue 	{data = "WEST";	text = "BLUEFOR"; default = 1;};
-						class LT_Side_Red 	{data = "EAST";	text = "OPFOR";};
-						class LT_Side_Green	{data = "GUER";	text = "INDEPENDENT";};
-					};
-				};
-			};
-		};
-		class LT_veh_role: Title
-		{
-			attributeLoad = "_ctrl = _this controlsGroupCtrl 100;_attCtrl = getText( _config >> 'control' );_staticItemsCfg = configFile >> 'Cfg3DEN' >> 'Attributes' >> _attCtrl >> 'Controls' >> 'Value' >> 'items';_fnc_setValues = {private [ '_index' ];params[ '_path', [ '_apply', true ] ];{_cfg = _x; if ( _apply ) then {	_index = _ctrl lbAdd getText( _cfg >> 'text' ); _ctrl lbSetData [ _index, getText( _cfg >> 'data' ) ];} else {_index = _foreachindex;}; if ( !( _value isEqualType '' ) ) then {if ( _index isEqualTo _value ) then {_ctrl lbSetCurSel _index;} ;} else {if ( _value == getText( _cfg >> 'data' ) ) then {_ctrl lbSetCurSel _index;};}; } forEach configProperties [_path,'isclass _x'];}; if ( isClass _staticItemsCfg ) then {[ _staticItemsCfg, false ] call _fnc_setValues;};";
-			attributeSave =	"_ctrl = _this controlsGroupCtrl 100;_ctrl lbData lbCurSel _ctrl;";
-			class Controls: Controls
-			{
-				class Title: Title{};
-				class Value: ctrlCombo
-				{
-					idc = 100;
-					x = ATTRIBUTE_TITLE_W * GRID_W;
-					w = ATTRIBUTE_CONTENT_W * GRID_W;
-					h = SIZE_M * GRID_H;
-
-					class Items
-					{
-						class LT_Role_Custom 	{data = "Custom";			text = "Custom (via arsenal)"; default = 1;};
-						class LT_Role_Empty 	{data = "Empty";			text = "Empty";};
-						class LT_Role_Squad 	{data = "Crate Squad";		text = "Squad Ammocrate";};
-						class LT_Role_Peleton 	{data = "Crate Peleton";	text = "Peleton Ammocrate";};
-						class LT_Role_Cr_Small 	{data = "Crate Small";		text = "Small Ammocrate";};
-						class LT_Role_Cr_Medium	{data = "Crate Medium";		text = "Medium Ammocrate";};
-						class LT_Role_Cr_Large	{data = "Crate Large";		text = "Large Ammocrate";};
-						class LT_Role_Cr_Explo	{data = "Crate Explosives";	text = "Explosives Crate";};
-						class LT_Role_Cr_Mine	{data = "Crate Mines";		text = "Mine Crate";};
-						class LT_Role_Cr_Medic	{data = "Crate Medical";	text = "Medical Crate";};
-						class LT_Role_Cr_Weapon	{data = "Crate Weapons";	text = "Weapons Crate";};
-						class LT_Role_Cr_NVG	{data = "Crate NVG";		text = "NVG Crate";};
-						class LT_Role_Cr_Comms 	{data = "Crate Comms";		text = "Communication Crate";};
-						class LT_Role_Cr_Air	{data = "Crate Air";		text = "Aircrew Ammocrate";};
-						class LT_Role_Cr_UAV	{data = "Crate UAV";		text = "UAV Crate";};
-					};
-				};
-			};
-		};
-		class LT_Combo_Loadout: LT_veh_role
-		{
-			attributeLoad = "_ctrl = _this controlsGroupCtrl 100;_attCtrl = getText( _config >> 'control' );_staticItemsCfg = configFile >> 'Cfg3DEN' >> 'Attributes' >> _attCtrl >> 'Controls' >> 'Value' >> 'items';_fnc_setValues = {private [ '_index' ];params[ '_path', [ '_apply', true ] ];{_cfg = _x; if ( _apply ) then {	_index = _ctrl lbAdd getText( _cfg >> 'text' ); _ctrl lbSetData [ _index, getText( _cfg >> 'data' ) ];} else {_index = _foreachindex;}; if ( !( _value isEqualType '' ) ) then {if ( _index isEqualTo _value ) then {_ctrl lbSetCurSel _index;} ;} else {if ( _value == getText( _cfg >> 'data' ) ) then {_ctrl lbSetCurSel _index;};}; } forEach configProperties [_path,'isclass _x'];}; if ( isClass _staticItemsCfg ) then {[ _staticItemsCfg, false ] call _fnc_setValues;};";
-			attributeSave =	"_ctrl = _this controlsGroupCtrl 100;_ctrl lbData lbCurSel _ctrl;";
-			class Controls: Controls
-			{
-				class Title: Title{};
-				class Value: ctrlCombo
-				{
-					idc = 100;
-					x = ATTRIBUTE_TITLE_W * GRID_W;
-					w = ATTRIBUTE_CONTENT_W * GRID_W;
-					h = SIZE_M * GRID_H;
-					class Items
-					{
-						class LT_Load_Empty 	{data = "Empty";			text = "Empty"; default = 1;};
-						class LT_Load_CR_Squad 	{data = "Crate Squad";		text = "Squad Ammocrate";};
-						class LT_Load_CR_Peleton{data = "Crate Peleton";	text = "Peleton Ammocrate";};
-						class LT_Load_Cr_Small 	{data = "Crate Small";		text = "Small Ammocrate";};
-						class LT_Load_Cr_Medium	{data = "Crate Medium";		text = "Medium Ammocrate";};
-						class LT_Load_Cr_Large	{data = "Crate Large";		text = "Large Ammocrate";};
-						class LT_Load_Cr_Explo	{data = "Crate Explosives";	text = "Explosives Crate";};
-						class LT_Load_Cr_Mine	{data = "Crate Mines";		text = "Mine Crate";};
-						class LT_Load_Cr_Medic	{data = "Crate Medical";	text = "Medical Crate";};
-						class LT_Load_Cr_Weapon	{data = "Crate Weapons";	text = "Weapons Crate";};
-						class LT_Load_Cr_NVG	{data = "Crate NVG";		text = "NVG Crate";};
-						class LT_Load_Cr_Comms 	{data = "Crate Comms";		text = "Communication Crate";};
-						class LT_Load_Cr_Air	{data = "Crate Air";		text = "Aircrew Ammocrate";};
-						class LT_Load_Cr_UAV	{data = "Crate UAV";		text = "UAV Crate";};
 					};
 				};
 			};

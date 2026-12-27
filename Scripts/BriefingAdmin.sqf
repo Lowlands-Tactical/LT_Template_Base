@@ -23,7 +23,12 @@ _side = switch (side player) do
     case resistance:{"green"};
 };
 _camo = "lt_gear_camo_"+_side;
-_weap = "lt_gear_weapon_"+_side;
+// Weapon sets of every class, "Side default" is the default set of the side
+_wpnClasses = ["main", "crew", "gl", "air", "dmr", "sr", "ar", "mtr", "at", "aa", "mmg", "mat", "handgun"];
+_weap = (_wpnClasses apply {
+	private _p = "lt_wpn_" + _x;
+	format ["%1: %2", _x, (getArray (missionConfigFile >> "Params" >> _p >> "texts")) select (((getArray (missionConfigFile >> "Params" >> _p >> "values")) find (_p call bis_fnc_getParamValue)) max 0)]
+}) joinString ", ";
 
 _briefing = "
     <br/><font color='#FFBA26' size='18'>ADMIN SECTION</font>
@@ -50,7 +55,7 @@ _briefing = _briefing + format['
     (getArray (missionConfigFile >> "Params" >> "lt_markers" >> "texts")) select ("lt_markers" call bis_fnc_getParamValue),
     (getArray (missionConfigFile >> "Params" >> "lt_debug" >> "texts")) select ("lt_debug" call bis_fnc_getParamValue),
     (getArray (missionConfigFile >> "Params" >> _camo >> "texts")) select (_camo call bis_fnc_getParamValue),
-    (getArray (missionConfigFile >> "Params" >> _weap >> "texts")) select (_weap call bis_fnc_getParamValue),
+    _weap,
     (if (("lt_gear_SR" call bis_fnc_getParamValue) == 0) then {"Nobody"} else {"Everyone"}),
     (if (("lt_gear_radiopack" call bis_fnc_getParamValue) == 0) then {"Nobody"} else {"Role Specific"}),
     (getArray (missionConfigFile >> "Params" >> "lt_gear_nvg" >> "texts")) select ("lt_gear_nvg" call bis_fnc_getParamValue),

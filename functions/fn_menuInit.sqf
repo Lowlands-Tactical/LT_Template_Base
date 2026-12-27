@@ -55,13 +55,13 @@ switch (_mode) do
 		["main"] call LT_fnc_menuInit;
 
 		_action = ["lt_staff_tablet", "Show Tablet", "\a3\ui_f\data\igui\cfg\simpletasks\types\intel_ca.paa",
-			{execVM "\lt_template_base\Tablet\openTablet.sqf"},
+			{["BB_LT_Tablet"] call LT_fnc_tabletOpen},
 			{((missionNamespace getVariable ["lt_admin", false]) || (missionNamespace getVariable ["lt_logged", false]))}
 		] call ace_interact_menu_fnc_createAction;
 		["CAManBase", 1, ["ACE_SelfActions", "lt_main"], _action, true] call ace_interact_menu_fnc_addActionToClass;
 
 		_action = ["lt_crew_tablet", "Show Crew Tablet", "\a3\ui_f\data\igui\cfg\simpletasks\types\intel_ca.paa",
-			{execVM "\lt_template_base\Tablet\openTabletCrew.sqf"},
+			{["BB_LT_Tablet_Crew"] call LT_fnc_tabletOpen},
 			{((missionNamespace getVariable ["lt_crewmin", false]) || (missionNamespace getVariable ["lt_logged", false]))}
 		] call ace_interact_menu_fnc_createAction;
 		["CAManBase", 1, ["ACE_SelfActions", "lt_main"], _action, true] call ace_interact_menu_fnc_addActionToClass;
@@ -84,7 +84,7 @@ switch (_mode) do
 					_handled = false;
 					if ((!dialog) && ((missionNamespace getVariable ["lt_admin", false]) || (missionNamespace getVariable ["lt_logged", false]))) then
 					{
-						execVM "\lt_template_base\Tablet\openTablet.sqf";
+						["BB_LT_Tablet"] call LT_fnc_tabletOpen;
 						_handled = true;
 					};
 					_handled
@@ -97,7 +97,7 @@ switch (_mode) do
 					_handled = false;
 					if ((!dialog) && ((missionNamespace getVariable ["lt_crewmin", false]) || (missionNamespace getVariable ["lt_logged", false]))) then
 					{
-						execVM "\lt_template_base\Tablet\openTabletCrew.sqf";
+						["BB_LT_Tablet_Crew"] call LT_fnc_tabletOpen;
 						_handled = true;
 					};
 					_handled

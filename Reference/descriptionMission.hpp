@@ -9,7 +9,7 @@ used in description.ext for the missions template where it is imported as missio
 */
 
 #ifndef MISSION_FATIGUE
-    #define MISSION_FATIGUE 0
+    #define MISSION_FATIGUE 1
 #endif
 #ifndef MISSION_MARKERS
     #define MISSION_MARKERS 1

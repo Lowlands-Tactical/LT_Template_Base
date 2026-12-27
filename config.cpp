@@ -94,18 +94,47 @@ class CfgFunctions
 			class initPostVeh {};
 			class log {};
 			class menuInit {};
+			class radioPreset {};
+			class radioSetup {};
 			class safeStartLoop {};
 			class safety {};
+			class setFatigue {};
 			class setFog {};
 			class setTime {};
 			class setWeather {};
 			class teleportGroup {};
+		};
+		class Recover
+		{
+			file="\lt_template_base\functions\Recover";
+			class recoverInit {};
+			class recoverStore {};
+			class recoverBody {};
+			class recoverGive {};
 		};
 		class Resupply
 		{
 			file="\lt_template_base\functions\Resupply";
 			class resupplyRequest {};
 			class resupplyDrop {};
+		};
+		class Tablet
+		{
+			file="\lt_template_base\Tablet\functions";
+			class tabletDrop {};
+			class tabletEnd {};
+			class tabletLoad {};
+			class tabletLoadObject {};
+			class tabletMoveUnit {};
+			class tabletOpen {};
+			class tabletPlayer {};
+			class tabletPlayerList {};
+			class tabletSelected {};
+			class tabletServer {};
+			class tabletSpawn {};
+			class tabletToggle {};
+			class tabletTool {};
+			class tabletUpdate {};
 		};
 		class RespawnGroup
 		{
@@ -158,14 +187,19 @@ class cfgRemoteExec
 		class LT_fnc_afkNotify    		{allowedTargets=0;};
 		class LT_fnc_log 				{allowedTargets=0;};
 		class LT_fnc_safety				{allowedTargets=0;};
+		class LT_fnc_setFatigue			{allowedTargets=0;};
 		class LT_fnc_safeStartLoop		{allowedTargets=0;};
 		class LT_fnc_adminZeusModule	{allowedTargets=2;};
 		class LT_fnc_initConvoy			{allowedTargets=2;};
 		class LT_fnc_ResupplyRequest	{allowedTargets=2;};
 		class LT_fnc_deleteUnits		{allowedTargets=2;};
         class LT_fnc_InitPostVeh		{allowedTargets=2;};
+		class LT_fnc_recoverBody		{allowedTargets=2;};
+		class LT_fnc_recoverGive		{allowedTargets=0;};
 		class LT_fnc_respawnGroupRequest{allowedTargets=2;};
 		class LT_fnc_respawnGroupMove   {allowedTargets=1;};
+		class LT_fnc_tabletMoveUnit		{allowedTargets=0;};
+		class LT_fnc_tabletServer		{allowedTargets=2;};
 		class FRED_fnc_vehicleRespawn	{allowedTargets=2;};
     };
 };

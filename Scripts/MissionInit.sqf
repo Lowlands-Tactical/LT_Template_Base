@@ -19,6 +19,9 @@ enableSentences false;
 enableEnvironment [false, true];
 ace_dragging_canMoveDead = false;
 
+// Recover action on bodies
+[] call LT_fnc_recoverInit;
+
 if (isServer) then 
 {
     ["Mission","loading Server Debug",2] call LT_fnc_log;
@@ -62,12 +65,8 @@ if (hasinterface) then
     ["register"] call LT_fnc_afkInit;
     ["Mission","Register player for AfkInit",2] call LT_fnc_log;
 
-    if ("lt_fatigue_onoff" call bis_fnc_getParamValue == 0) then 
-    {
-        player enableFatigue false;
-
-        ["Mission","Fatigue off",2] call LT_fnc_log;
-    };
+    // Mission parameter, or the choice made on the tablet for players that join later
+    [] call LT_fnc_setFatigue;
     if (["lt_markers", 1] call bis_fnc_getParamValue == 1) then
     {
         [] call LT_fnc_initMapIntel;
@@ -144,10 +143,11 @@ if (hasinterface) then
 				params ["_unit", "_role", "_vehicle", "_turret", "_isEject"];
                 if (_vehicle isKindOf "ParachuteBase") then
                 {
-                    _unitRole = _unit getVariable "LT_unit_role";
+                    _unitRole = _unit getVariable ["LT_unit_role", "custom"];
                     _unitSide = str(side _unit);
-                    _airRoles = RoleSettings get "wpnAir";
-                    if (_unitRole IN _airRoles) then
+                    // Weapon class of the role, see Items\LT_roles.sqf in LT_Template_Gear
+                    _roleWeapon = (RoleSettings getOrDefault [_unitRole, [""]]) #0;
+                    if (_roleWeapon == "Air") then
                     {
                         _missionPeriod = MissionSettings get "Period";
                         _gear = switch (_unitSide) do {
@@ -167,15 +167,43 @@ if (hasinterface) then
                         _ammo = [((_weapon get "AIR") get "Ammo")#0,((_weapon get "HG") get "Ammo")#0];
                         _ammoAmt = [10,5];
 
-                        _pack = _backpack createVehicle (position _unit);
+                        // On the ground the parachute backpack (or the ACE reserve parachute) is removed and he gets a normal backpack on his back.
+                        // A backpack that is not a parachute stays, it holds his own items
+                        [_unit, _backpack, _items + _ammo, _itemsAmt + _ammoAmt] spawn
                         {
-                            _pack addItemCargoGlobal [_x, _itemsAmt select _forEachIndex];
-                        }forEach _items;
-                        {
-                            _pack addItemCargoGlobal [_x, _ammoAmt select _forEachIndex];
-                        }forEach _ammo;
-                        
-                        ["Parachute",["%1 landed backpack:%2 has been spawned", name _unit,_pack],2] call LT_fnc_log;
+                            private ["_until", "_oldPack", "_isChute", "_pack"];
+                            params ["_unit", "_backpack", "_content", "_contentAmt"];
+                            waitUntil
+                            {
+                                sleep 0.5;
+                                (!(alive _unit) || ((isNull (objectParent _unit)) && ((isTouchingGround _unit) || ((surfaceIsWater (getPosASL _unit)) && (((getPosASL _unit) #2) < 1)))))
+                            };
+                            if !(alive _unit) exitWith {};
+
+                            _oldPack = backpack _unit;
+                            _isChute = (((toLower (getText (configFile >> "CfgVehicles" >> _oldPack >> "backpackSimulation"))) find "parachute") == 0);
+                            if ((_oldPack != "") && !(_isChute)) exitWith
+                            {
+                                ["Parachute",["%1 landed and keeps his own backpack %2", name _unit, _oldPack],2] call LT_fnc_log;
+                            };
+
+                            removeBackpackGlobal _unit;
+                            _until = diag_tickTime + 5;
+                            waitUntil {sleep 0.1; (((backpack _unit) == "") || (diag_tickTime > _until))};
+                            _unit addBackpackGlobal _backpack;
+                            _until = diag_tickTime + 5;
+                            waitUntil {sleep 0.1; (!(isNull (backpackContainer _unit)) || (diag_tickTime > _until))};
+                            _pack = backpackContainer _unit;
+                            // A new backpack can hold items of its own
+                            clearAllItemsFromBackpack _unit;
+                            {
+                                _pack addItemCargoGlobal [_x, _contentAmt select _forEachIndex];
+                            }forEach _content;
+                            // Extra space, the same as in LT_fnc_unitLoadout
+                            [_pack, (ceil(loadAbs _pack)) +((LT_items get "extraLoad") #2)] remoteExec ["LT_fnc_resetMaxLoad", 2];
+
+                            ["Parachute",["%1 landed, '%2' is replaced by backpack %3", name _unit, _oldPack, _backpack],2] call LT_fnc_log;
+                        };
                     }else
                     {
                         ["Parachute",["%1 landed but gets no backpack", name _unit],2] call LT_fnc_log;

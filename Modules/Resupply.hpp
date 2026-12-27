@@ -12,13 +12,19 @@ class LT_Resupply_Module: Module_F
     is3DEN = 0;
     class Attributes: AttributesBase
     {
-        class Resupply_Side: Default
+        class Resupply_Side: Combo
         {
             property = "LT_Module_Resupply_Side";
             displayName = "Side";
             tooltip = "Side of the loadout that will be dropped";
-            control = "LT_veh_side";
+            defaultValue = "'WEST'";
             validate = "STRING";
+            class Values
+            {
+                class LT_Side_0 {name = "BLUEFOR"; value = "WEST"; default = 1;};
+                class LT_Side_1 {name = "OPFOR"; value = "EAST";};
+                class LT_Side_2 {name = "INDEPENDENT"; value = "GUER";};
+            };
         };
         class Resupply_Vehicle: Default
         {
@@ -38,13 +44,30 @@ class LT_Resupply_Module: Module_F
             validate = "STRING";
             defaultValue = "''";
         };
-        class Resupply_Loadout_1: Default
+        class Resupply_Loadout_1: Combo
         {
             property = "LT_Module_Resupply_Loadout_1";
             displayName = "Loadout";
             tooltip = "Type of loadout inside crate";
-            control = "LT_Combo_Loadout";
+            defaultValue = "'Empty'";
             validate = "STRING";
+            class Values
+            {
+                class LT_Load_0 {name = "Empty"; value = "Empty"; default = 1;};
+                class LT_Load_1 {name = "Squad Ammocrate"; value = "Crate Squad";};
+                class LT_Load_2 {name = "Peleton Ammocrate"; value = "Crate Peleton";};
+                class LT_Load_3 {name = "Small Ammocrate"; value = "Crate Small";};
+                class LT_Load_4 {name = "Medium Ammocrate"; value = "Crate Medium";};
+                class LT_Load_5 {name = "Large Ammocrate"; value = "Crate Large";};
+                class LT_Load_6 {name = "Explosives Crate"; value = "Crate Explosives";};
+                class LT_Load_7 {name = "Mine Crate"; value = "Crate Mines";};
+                class LT_Load_8 {name = "Medical Crate"; value = "Crate Medical";};
+                class LT_Load_9 {name = "Weapons Crate"; value = "Crate Weapons";};
+                class LT_Load_10 {name = "NVG Crate"; value = "Crate NVG";};
+                class LT_Load_11 {name = "Communication Crate"; value = "Crate Comms";};
+                class LT_Load_12 {name = "Aircrew Ammocrate"; value = "Crate Air";};
+                class LT_Load_13 {name = "UAV Crate"; value = "Crate UAV";};
+            };
         };
         class Resupply_Loadout_2: Resupply_Loadout_1
         {
