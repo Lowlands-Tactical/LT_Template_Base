@@ -174,18 +174,49 @@ TabletSettings = createHashMapFromArray [
 	["ROLES",	["com","sql","jtac","ftl","gren","comms","rifl","riflat","riflaa","dmr","ar","aar","medic","eng","mmg","mat","vhco","vhgu","vhdr","pilot","crew","jet","lvdw","snp","spt","mtrgnr","mtrass"]],
 	//			[ 00  , 01  , 02   , 03  , 04   , 05    , 06   , 07     , 08     , 09  , 10 , 11  , 12    , 13  , 14  , 15  , 16   , 17   , 18   , 19    , 20   , 21  , 22   , 23  , 24  , 25     , 26     ];
 	// Order of the roles in the tablet, this list can be moved around freely. The ROLES list above has to keep its order, the numbers are used in the scripts
-	["ROLES_TABLET",	["com","sql","jtac","ftl","gren","comms","rifl","riflat","riflaa","dmr","ar","aar","medic","eng","snp","spt","mmg","mat","mtrgnr","mtrass","vhco","vhgu","vhdr","pilot","crew","jet","lvdw"]]
+	// [role, name in the tablet], the name is free to change
+	["ROLES_TABLET",	[
+		["com",		"Commander"],
+		["sql",		"Squad leader"],
+		["jtac",	"JTAC operator"],
+		["ftl",		"Fire team leader"],
+		["gren",	"Grenadier"],
+		["comms",	"Radioman"],
+		["rifl",	"Rifleman"],
+		["riflat",	"Rifleman (AT)"],
+		["riflaa",	"Rifleman (AA)"],
+		["dmr",		"Marksman (DMR)"],
+		["ar",		"Automatic rifleman"],
+		["aar",		"Assistant automatic rifleman"],
+		["medic",	"Medic"],
+		["eng",		"Engineer"],
+		["snp",		"Sniper"],
+		["spt",		"Spotter (DMR)"],
+		["mmg",		"Medium Machine Gunner"],
+		["mat",		"Medium Anti Tank"],
+		["mtrgnr",	"Mortar gunner"],
+		["mtrass",	"Mortar assistant"],
+		["vhco",	"Vehicle commander (repair)"],
+		["vhgu",	"Vehicle gunner (repair)"],
+		["vhdr",	"Vehicle driver (medic)"],
+		["pilot",	"Air vehicle pilot (repair)"],
+		["crew",	"Air vehicle crew (medic)"],
+		["jet",		"Air vehicle jet (medic)"],
+		["lvdw",	"Lul van de week"]
+	]],
+	// true shows the names in the tablet, false the short role names. Set it to true when the role list in the tablet is wide enough
+	["ROLE_NAMES",	false]
 ];
 
 // A typo or a missing role in ROLES_TABLET is reported. The wrong name is left out and the missing role is added at the end
 _roles = TabletSettings get "ROLES";
 _rolesTablet = TabletSettings get "ROLES_TABLET";
-_rolesWrong = _rolesTablet - _roles;
-_rolesMissing = _roles - _rolesTablet;
+_rolesWrong = (_rolesTablet apply {_x #0}) - _roles;
+_rolesMissing = _roles - (_rolesTablet apply {_x #0});
 if ((_rolesWrong isNotEqualTo []) || (_rolesMissing isNotEqualTo [])) then
 {
 	["XEH_Base",format ["ROLES_TABLET, unknown roles: %1, missing roles: %2",_rolesWrong,_rolesMissing],3] call LT_fnc_log;
-	TabletSettings set ["ROLES_TABLET", (_rolesTablet - _rolesWrong) + _rolesMissing];
+	TabletSettings set ["ROLES_TABLET", (_rolesTablet select {!((_x #0) IN _rolesWrong)}) + (_rolesMissing apply {[_x, _x]})];
 };
 
 ["XEH_Base","Template Base PreInit finished",2] call LT_fnc_log;

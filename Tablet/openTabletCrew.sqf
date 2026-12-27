@@ -25,7 +25,8 @@ if (lt_group_teleport == 1) then {ctrlShow [712,false]} else {ctrlShow [713,fals
 
 _sideArr = TabletSettings get "SIDES";
 _loadArr = TabletSettings get "LOAD";
-_roleArr = TabletSettings get "ROLES_TABLET";
+_roleArr = TabletSettings get "ROLES_TABLET";	// [role, name]
+_roleNames = TabletSettings get "ROLE_NAMES";
 _linkArr = TabletSettings get "LINK";
 _itemArr = TabletSettings get "ITEM";
 _weaponArr = TabletSettings get "WEAPON";
@@ -63,10 +64,12 @@ lbSetCurSel [722, 0];
 }forEach _loadArr;
 lbSetCurSel [723,0];
 
+// The list shows the name or the role, the data is always the role
 {
-	lbAdd [752, _x];
-	lbSetData [752, _forEachIndex, _x];
+	lbAdd [752, _x select ([0, 1] select _roleNames)];
+	lbSetData [752, _forEachIndex, _x #0];
 }forEach _roleArr;
+_roleArr = _roleArr apply {_x #0};
 
 {
 	lbAdd [753, _x];

@@ -18,7 +18,8 @@ _ctrl = (findDisplay 600) displayCtrl 650;
 
 _sideArr = TabletSettings get "SIDES";
 _loadArr = TabletSettings get "LOAD";
-_roleArr = TabletSettings get "ROLES_TABLET";
+_roleArr = TabletSettings get "ROLES_TABLET";	// [role, name]
+_roleNames = TabletSettings get "ROLE_NAMES";
 _linkArr = TabletSettings get "LINK";
 _itemArr = TabletSettings get "ITEM";
 _weaponArr = TabletSettings get "WEAPON";
@@ -56,10 +57,12 @@ lbSetCurSel [620, 0];
 }forEach _loadArr;
 lbSetCurSel [621,0];
 
+// The list shows the name or the role, the data is always the role
 {
-	lbAdd [631, _x];
-	lbSetData [631, _forEachIndex, _x];
+	lbAdd [631, _x select ([0, 1] select _roleNames)];
+	lbSetData [631, _forEachIndex, _x #0];
 }forEach _roleArr;
+_roleArr = _roleArr apply {_x #0};
 
 {
 	lbAdd [632, _x];
