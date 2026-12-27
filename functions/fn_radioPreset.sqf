@@ -5,8 +5,8 @@
 
 	Description:
 	Looks up the radio preset of a unit. The role of the unit decides which radios he gets (last column of Items\LT_roles.sqf in
-	LT_Template_Gear), so a player keeps the right radios in every group. The group, found by its Eden callsign (groupId), decides the channels
-	and whether there is a crew radio (117F) at all.
+	LT_Template_Gear), so a player keeps the right radios in every group. The group, found by its Eden callsign (groupId), only decides the
+	channels.
 	The table is the code version of Reference\RadioPreset.md, keep both in sync.
 	Channels are the same for every side. The side adds the short range block (WEST 1, EAST 2, GUER 3) and an offset
 	to the long range and crew channels (WEST +0, EAST +5, GUER +10).
@@ -33,16 +33,16 @@ params [
 	["_unitRole", "custom", [""]]
 ];
 
-// [group callsign, short channel, long channel, crew channel, extra roles], crew channel 0 = nobody in the group gets a crew radio, the extra roles get a long range radio in this group only
+// [group callsign, short channel, long channel, crew channel, extra roles], the extra roles get a long range radio in this group only
 _table =
 [
-	["alpha",		1,	1,	0,	[]],
-	["bravo",		2,	1,	0,	[]],
-	["charlie",		3,	1,	0,	[]],
+	["alpha",		1,	1,	1,	[]],
+	["bravo",		2,	1,	1,	[]],
+	["charlie",		3,	1,	1,	[]],
 	["echo",		4,	1,	1,	[]],
 	["romeo",		4,	1,	1,	["medic"]],
-	["sierra",		5,	1,	0,	[]],
-	["mike",		6,	1,	0,	[]],
+	["sierra",		5,	1,	1,	[]],
+	["mike",		6,	1,	1,	[]],
 	["foxtrot 1",	10,	2,	1,	[]],
 	["foxtrot 2",	10,	2,	1,	[]],
 	["oscar 1",		10,	3,	1,	[]],
@@ -70,7 +70,7 @@ if (_unitRole IN (_row #4)) then {_radios = _radios + ["long"];};
 
 _shortCh = _row #1;
 _longCh = [0, (_row #2) + _offset] select ("long" IN _radios);
-_crewCh = [0, (_row #3) + _offset] select (("crew" IN _radios) && ((_row #3) > 0));
+_crewCh = [0, (_row #3) + _offset] select ("crew" IN _radios);
 
 _result = [_shortCh, _sideIdx + 1, _longCh, _crewCh];
 

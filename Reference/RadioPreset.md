@@ -14,7 +14,7 @@ the radio items are added in Gear `fn_unitLoadout.sqf`.
 
 ## Radios per role
 
-The role decides which radios a player gets, in every group. Only the 117F also depends on the group: Alpha, Bravo, Charlie, Sierra and Mike have none. When his role is changed in the tablet and his loadout is reset, he gets the radios of the new role.
+The role decides which radios a player gets, in every group. The group only decides the channels. When his role is changed in the tablet and his loadout is reset, he gets the radios of the new role.
 The list is the last column of `Items\LT_roles.sqf` in LT_Template_Gear.
 
 | Radios | Roles |
@@ -29,13 +29,13 @@ One exception: a medic in Romeo gets the LR as well (no CR).
 
 | Group | Type | SR 343 channel | LR 152 channel | CR 117F channel |
 | --- | --- | :---: | :---: | :---: |
-| Alpha | Rifle squad | 1 | 1 | None |
-| Bravo | Rifle squad | 2 | 1 | None |
-| Charlie | Rifle squad | 3 | 1 | None |
+| Alpha | Rifle squad | 1 | 1 | 1 |
+| Bravo | Rifle squad | 2 | 1 | 1 |
+| Charlie | Rifle squad | 3 | 1 | 1 |
 | Echo | Support group | 4 | 1 | 1 |
 | Romeo | Platoon group | 4 | 1 | 1 |
-| Sierra | Sniper | 5 | 1 | None |
-| Mike | Mortar | 6 | 1 | None |
+| Sierra | Sniper | 5 | 1 | 1 |
+| Mike | Mortar | 6 | 1 | 1 |
 | Foxtrot 1 | IFV | 10 | 2 | 1 |
 | Foxtrot 2 | IFV | 10 | 2 | 1 |
 | Oscar 1 | Tank | 10 | 3 | 1 |
@@ -47,7 +47,7 @@ One exception: a medic in Romeo gets the LR as well (no CR).
 | Valk 1 | Jet | 4 | 3 | 1 |
 | Valk 2 | Jet | 4 | 3 | 1 |
 
-`None` means nobody in that group gets a 117F, whatever his role is.
+The normal roles in Alpha, Bravo, Charlie, Sierra and Mike have no 117F. The channel is for a role that does, for example a commander or pilot who joins that group.
 
 Echo, Romeo and Valk deliberately share SR channel 4. Channel numbers are the same for every side, the side rules below add the offset.
 
