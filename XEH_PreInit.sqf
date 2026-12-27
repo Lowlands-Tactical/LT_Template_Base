@@ -205,7 +205,7 @@ TabletSettings = createHashMapFromArray [
 		["lvdw",	"Lul van de week"]
 	]],
 	// true shows the names in the tablet, false the short role names. Set it to true when the role list in the tablet is wide enough
-	["ROLE_NAMES",	false]
+	["ROLE_NAMES",	true]
 ];
 
 // A typo or a missing role in ROLES_TABLET is reported. The wrong name is left out and the missing role is added at the end

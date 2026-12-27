@@ -45,6 +45,8 @@ switch (_code) do
         [0] remoteExec ["LT_fnc_setFatigue",allPlayers];
         ctrlShow [512, false];
         ctrlShow [513, true];
+        ctrlShow [719, false];
+        ctrlShow [720, true];
         hintsilent "Fatigue is Off";
     };
     case "FatigueOn": 
@@ -54,6 +56,8 @@ switch (_code) do
         [1] remoteExec ["LT_fnc_setFatigue",allPlayers];
         ctrlShow [512, true];
         ctrlShow [513, false];
+        ctrlShow [719, true];
+        ctrlShow [720, false];
         hintSilent "Fatigue is On";
     };
     case "Hide": 
@@ -102,11 +106,6 @@ switch (_code) do
         [player, player, true] call ace_arsenal_fnc_openBox;
         closedialog 0;
         ["Tablet",format ["%1 Opened ACE Arsenal", name player],2] call LT_fnc_log;
-    };
-    case "Debug": 
-    {
-        closeDialog 0;
-        createDialog "RscDisplayDebugPublic";
     };
     case "Heal": 
     {
@@ -301,10 +300,10 @@ switch (_code) do
         ["Tablet",format ["%1 was role:%2 link:%3 items:%4 weapons:%5 gear:%6", name _unit, _role, _link, _item, _wpn, _gear],2] call LT_fnc_log;
 
         _newRole = lbData [631, lbCurSel 631];
-        _newLink = if (lbCurSel 632 == 0) then {false} else {true};
-        _newItem = if (lbCurSel 633 == 0) then {false} else {true};
-        _newWpn = if (lbCurSel 634 == 0) then {false} else {true};
-        _newGear = if (lbCurSel 635 == 0) then {false} else {true};
+        _newLink = cbChecked ((findDisplay 600) displayCtrl 632);
+        _newItem = cbChecked ((findDisplay 600) displayCtrl 633);
+        _newWpn = cbChecked ((findDisplay 600) displayCtrl 634);
+        _newGear = cbChecked ((findDisplay 600) displayCtrl 635);
         if (_role != _newRole) then {_unit setVariable ["LT_unit_role", _newRole, true]};
         if (_link != _newLink) then {_unit setVariable ["LT_unit_link", _newLink, true]};
         if (_item != _newItem) then {_unit setVariable ["LT_unit_item", _newItem, true]};
@@ -419,16 +418,16 @@ switch (_code) do
     {
         lt_group_teleport = 1;
         publicVariable "lt_group_teleport";
-        ctrlShow [716, false];
-        ctrlShow [717, true];
+        ctrlShow [712, false];
+        ctrlShow [713, true];
         hintsilent "Group teleport is On";
     };
     case "GpTpOffCrew": 
     {
         lt_group_teleport = 0;
         publicVariable "lt_group_teleport";
-        ctrlShow [716, true];
-        ctrlShow [717, false];
+        ctrlShow [712, true];
+        ctrlShow [713, false];
         hintsilent "Group teleport is Off";
     };
     case "HealCrew": 
@@ -516,10 +515,10 @@ switch (_code) do
         ["Tablet Crew",format ["%1 was role:%2 link:%3 items:%4 weapons:%5 gear:%6", name _unit, _role, _link, _item, _wpn, _gear],2] call LT_fnc_log;
 
         _newRole = lbData [752, lbCurSel 752];
-        _newLink = if (lbCurSel 753 == 0) then {false} else {true};
-        _newItem = if (lbCurSel 754 == 0) then {false} else {true};
-        _newWpn = if (lbCurSel 755 == 0) then {false} else {true};
-        _newGear = if (lbCurSel 756 == 0) then {false} else {true};
+        _newLink = cbChecked ((findDisplay 700) displayCtrl 753);
+        _newItem = cbChecked ((findDisplay 700) displayCtrl 754);
+        _newWpn = cbChecked ((findDisplay 700) displayCtrl 755);
+        _newGear = cbChecked ((findDisplay 700) displayCtrl 756);
         if (_role != _newRole) then {_unit setVariable ["LT_unit_role", _newRole, true]};
         if (_link != _newLink) then {_unit setVariable ["LT_unit_link", _newLink, true]};
         if (_item != _newItem) then {_unit setVariable ["LT_unit_item", _newItem, true]};

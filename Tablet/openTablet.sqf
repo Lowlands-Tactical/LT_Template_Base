@@ -15,17 +15,25 @@ Buttons.sqf
 
 createDialog "BB_LT_Tablet";
 
-// Checks which button to show for the on/off state
+// Values for the on/off buttons. The button that shows the current state is visible, the other one is hidden
 lt_param_timer = missionNameSpace getVariable ["lt_param_timer", 10];
 lt_fatigue_onoff = missionNameSpace getVariable ["lt_fatigue_onoff", ["lt_fatigue_onoff", 0] call bis_fnc_getParamValue]; // 0 = off, 1 = on
 lt_group_teleport = missionNameSpace getVariable ["lt_group_teleport", 0];
 lt_resupply = missionNameSpace getVariable ["lt_resupply", 0];
 
-if (lt_param_timer > 1) then {ctrlShow [511,false]} else {ctrlShow [510,false]};
-if (lt_fatigue_onoff == 1) then {ctrlShow [513,false]} else {ctrlShow [512,false]};
+_showState =
+{
+	ctrlShow [510, lt_param_timer > 1];
+	ctrlShow [511, lt_param_timer <= 1];
+	ctrlShow [512, lt_fatigue_onoff == 1];
+	ctrlShow [513, lt_fatigue_onoff != 1];
+	ctrlShow [516, lt_group_teleport != 1];
+	ctrlShow [517, lt_group_teleport == 1];
+	ctrlShow [538, lt_resupply != 1];
+	ctrlShow [539, lt_resupply == 1];
+};
+call _showState;
 if (isObjectHidden player) then {ctrlShow [514,false]} else {ctrlShow [515,false]};
-if (lt_group_teleport == 1) then {ctrlShow [516,false]} else {ctrlShow [517,false]};
-if (lt_resupply == 1) then {ctrlShow [538,false]} else {ctrlShow [539,false]};
 
 _missionPeriod = MissionSettings get "Period";
 _vehArr = ((TabletSettings get "VEH") get _missionPeriod);
@@ -33,23 +41,9 @@ _crateArr = ((TabletSettings get "CRATE") get _missionPeriod);
 _loadArr = ((TabletSettings get "LOADT") get _missionPeriod);
 
 // Array with players for the list inside the tablet
-_allPlayers = call BIS_fnc_listPlayers;
+_playerList = compileScript ["\lt_template_base\Tablet\playerList.sqf"];
 playerArr = [];
-_pIndex = 0;
-{
-	_name = name _x;
-	if (_name == "HC") exitWith {};
-	playerArr pushBack _x;
-	lbAdd [550, _name];
-	switch (side _x) do 
-	{
-		case west: {lbSetColor [550, _forEachIndex, [0,0.3,0.6,1]];};
-		case east: {lbSetColor [550, _forEachIndex, [0.5,0,0,1]];};
-		case resistance: {lbSetColor [550, _forEachIndex, [0,0.5,0,1]];};
-	};
-	if (_name == name player) then {_pIndex = _forEachindex};
-}forEach _allPlayers;
-lbSetCurSel [550,_pIndex];
+isNil {playerArr = [550, playerArr] call _playerList};	// isNil: list and array change in one go, a button can't get the wrong player
 
 {
 	_vehName = getText (configFile >> "cfgVehicles" >> _x >> "displayName");
@@ -87,6 +81,9 @@ lbSetCurSel [537,0];
 //While tablet is over keep updating these fields
 while {!isNull findDisplay 500} do 
 {
+	call _showState;	// Somebody else can change it too
+	isNil {playerArr = [550, playerArr] call _playerList};
+
 	_vehIndex = lbCurSel 531;
 	_veh = lbData [531, _vehIndex];
 	_vehPicture = getText (configFile>>"cfgVehicles">> _veh >>"editorPreview");
