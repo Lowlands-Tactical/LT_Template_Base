@@ -93,6 +93,7 @@ class CfgFunctions
 			class deleteUnits {};
 			class initPostVeh {};
 			class log {};
+			class lvdwOrnament {};
 			class menuInit {};
 			class radioPreset {};
 			class radioSetup {};
@@ -193,6 +194,7 @@ class cfgRemoteExec
 		class LT_fnc_initConvoy			{allowedTargets=2;};
 		class LT_fnc_ResupplyRequest	{allowedTargets=2;};
 		class LT_fnc_deleteUnits		{allowedTargets=2;};
+		class LT_fnc_lvdwOrnament		{allowedTargets=2;};
         class LT_fnc_InitPostVeh		{allowedTargets=2;};
 		class LT_fnc_recoverBody		{allowedTargets=2;};
 		class LT_fnc_recoverGive		{allowedTargets=0;};

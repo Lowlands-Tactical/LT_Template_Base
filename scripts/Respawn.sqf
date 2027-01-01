@@ -25,6 +25,12 @@ if (vehicle player == player) then {
 };
 sleep 1;
 
+// The "Lul van de week" can not respawn to get rid of his ornament. Taken off with the tablet = it stays off
+if (!isNull (_corpse getVariable ["LT_lvdw_ornament", objNull])) then
+{
+	[_unit, true, _corpse] remoteExecCall ["LT_fnc_lvdwOrnament", 2];
+};
+
 // Reset Insignia
 private _insignia = [_corpse] call BIS_fnc_getUnitInsignia;
 [_unit, _insignia] spawn 

@@ -2,7 +2,7 @@
 	Function: LT_fnc_tabletTool
 
 	Description:
-		Handles the tool buttons of the tablets. Every tool except the LVDW flag and mark units closes the tablet.
+		Handles the tool buttons of the tablets. Every tool except remove LVDW and mark units closes the tablet.
 
 	Parameters:
 		0: Name of the tool <STRING>
@@ -88,6 +88,7 @@ switch (_tool) do {
 				_x forceFlagTexture "";
 			};
 		} forEach allPlayers;
+		["lvdwRemove"] remoteExecCall ["LT_fnc_tabletServer", 2];
 	};
 	default {
 		["Tablet", ["Unknown tool: %1", _tool], 3] call LT_fnc_log;

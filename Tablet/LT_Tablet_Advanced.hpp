@@ -179,8 +179,8 @@ class BB_LT_Tablet_Advanced
 			x = LT_TX(784);
 			y = LT_TY(554);
 			w = LT_TW(377);
-			text = "Remove LVDW flag";
-			tooltip = "Remove the flag from slot LVDW";
+			text = "Remove LVDW";
+			tooltip = "Remove the flag and the head ornament of the LVDW";
 			onButtonClick = "['lvdwFlag'] call LT_fnc_tabletTool";
 			textureNoShortcut = "\lt_template_base\Tablet\icons\end.paa";
 		};

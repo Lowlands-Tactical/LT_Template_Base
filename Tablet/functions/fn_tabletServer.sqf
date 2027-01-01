@@ -5,7 +5,7 @@
 		Changes the shared settings of the mission for the tablets. Runs on the server, only staff, crew and the logged in admin can use it.
 
 	Parameters:
-		0: "safety", "fatigue", "groupTeleport", "drop", "dropReset", "prepVehicles" or "endMission" <STRING>
+		0: "safety", "fatigue", "groupTeleport", "drop", "dropReset", "prepVehicles", "lvdwRemove" or "endMission" <STRING>
 		1: New state, arguments of the drop or ending <BOOLEAN, ARRAY, STRING> (default: false)
 
 	Returns:
@@ -98,6 +98,9 @@ switch (_action) do {
 				[_x, _x getVariable ["LT_veh_side", "WEST"], _loadout] spawn LT_fnc_vehicleLoadout;
 			};
 		} forEach vehicles;
+	};
+	case "lvdwRemove": {
+		[objNull, false] call LT_fnc_lvdwOrnament;
 	};
 	case "endMission": {
 		["Tablet", ["Mission ended (%1)", _value], 2] call LT_fnc_log;

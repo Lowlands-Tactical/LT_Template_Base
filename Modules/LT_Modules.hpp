@@ -39,4 +39,5 @@ class CfgVehicles
 	#include "Defense.hpp"
 	#include "UnitSpawner.hpp"
 	#include "Convoy.hpp"
+	#include "\lt_template_base\LVDW\LT_LVDW.hpp"
 };
