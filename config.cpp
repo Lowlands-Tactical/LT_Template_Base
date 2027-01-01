@@ -17,7 +17,7 @@ class cfgPatches
 			"ace_main",
 			"acre_main"
 		};
-		units[]={};
+		units[]={"LT_LVDW_DigBag","LT_LVDW_BigDigBag"};
 		weapons[]={};
 
 		//CBA versioning
