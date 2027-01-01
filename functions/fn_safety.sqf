@@ -63,6 +63,9 @@ switch (_this select 0) do
 
 		if (!isNil "ace_common_fnc_statusEffect_set") then {[player, "blockThrow", "LT_safety", false] call ace_common_fnc_statusEffect_set};
 
+		// The flag of the "Lul van de week" hangs in his own view: only during the safety time. His head ornament stays on
+		if ((player getVariable ["LT_unit_role", "custom"]) == "lvdw") then {player forceFlagTexture "";};
+
 		["Safety","Safety False"] call LT_fnc_log;
 	};
 };
